@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><script src="analytics.js?v=1797955729"></script><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qvantum: QE5 en QE7</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="qv/qv-fonts.css">
+<link rel="stylesheet" href="qv/qv-tokens.css">
+<style>
+html,body{margin:0;min-height:100%;background:var(--qv-ink)}
+a{color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+.sr{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;background:var(--qv-ink);color:var(--qv-on-dark);font-family:var(--qv-font);padding:clamp(20px,3vw,56px) clamp(20px,5vw,120px)}
+.sr-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sr-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2.4vw,36px);max-width:1500px;width:100%;margin:0 auto;padding:clamp(24px,4vw,64px) 0}
+.sr-kick{font-size:clamp(13px,1vw,18px);letter-spacing:.14em;text-transform:uppercase;color:var(--qv-on-dark-2)}
+.sr-h1{margin:0;font-weight:400;font-size:clamp(34px,5vw,88px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+.sr-h2{margin:0;font-weight:400;font-size:clamp(28px,3.6vw,64px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.sr-lead{margin:0;font-size:clamp(18px,1.6vw,28px);line-height:1.45;color:var(--qv-on-dark-2);max-width:1100px;text-wrap:pretty}
+.sr-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.sr-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.sr-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.sr-card{border:1px solid var(--qv-line);border-radius:var(--qv-r);background:rgba(244,243,240,.06);padding:clamp(16px,1.8vw,28px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.sr-card h3{margin:0;font-weight:400;font-size:clamp(20px,1.8vw,30px);line-height:1.2}
+.sr-card p{margin:0;font-size:clamp(16px,1.2vw,21px);line-height:1.45;color:var(--qv-on-dark-2);text-wrap:pretty}
+.sr-num{font-size:clamp(30px,3.4vw,60px);line-height:1;letter-spacing:-.03em}
+.sr-small{font-size:clamp(14px,1vw,18px);line-height:1.4;color:var(--qv-on-dark-2)}
+.sr-note{font-size:clamp(13px,.95vw,16px);color:var(--qv-on-dark-2)}
+.sr-nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sr-dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sr-btn{height:52px;padding:0 26px;border:1.5px solid var(--qv-on-dark);border-radius:var(--qv-pill);background:transparent;color:var(--qv-on-dark);font-family:inherit;font-size:18px;font-weight:500;cursor:pointer;white-space:nowrap}
+.sr-btn:disabled{opacity:.3;cursor:default}
+.sr-cta{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 34px;border-radius:var(--qv-pill);background:#FF8D5A;color:#232222;font-size:clamp(18px,1.4vw,24px);font-weight:500;text-decoration:none;align-self:flex-start}
+.sr-link{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;font-size:clamp(16px,1.2vw,20px);color:var(--qv-on-dark);text-decoration:underline;text-underline-offset:4px}
+.sr-pick{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:1px solid var(--qv-line);border-radius:var(--qv-r);background:rgba(244,243,240,.06);padding:22px;color:var(--qv-on-dark);font-family:inherit;cursor:pointer;min-height:44px}
+@media (max-width:820px){.sr-grid3,.sr-grid4,.sr-grid2{grid-template-columns:minmax(0,1fr)}.sr-grid4.sr-keep{grid-template-columns:repeat(2,minmax(0,1fr))}.sr-btn{height:48px;padding:0 18px;font-size:16px}}
+</style>
+</helmet>
+<div class="sr" data-qv-tone="dark">
+  <div class="sr-top">
+    <img src="assets/qvantum-logo-white.svg" alt="Qvantum" style="height:clamp(18px,1.6vw,28px);width:auto;display:block">
+    <div class="sr-small">{{ topRight }}</div>
+  </div>
+
+  <div class="sr-body">
+    <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+      <p class="sr-lead">{{ loadingText }}</p>
+    </sc-if>
+
+    <sc-if value="{{ isChoose }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">QE5 en QE7</div>
+      <h1 class="sr-h1">Voor wie mogen we het verhaal vertellen?</h1>
+      <div class="sr-grid3">
+        <sc-for list="{{ choices }}" as="c" hint-placeholder-count="5">
+          <button class="sr-pick" onClick="{{ c.go }}"><span class="sr-kick">{{ c.label }}</span><span style="font-size:clamp(20px,1.6vw,26px);line-height:1.25">{{ c.kop }}</span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.isOpen }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">QE5 en QE7 · {{ s.doelgroep }}</div>
+      <h1 class="sr-h1">{{ s.kop }}</h1>
+      <p class="sr-lead">{{ s.wie }}</p>
+      <sc-if value="{{ s.hasContact }}" hint-placeholder-val="{{ false }}"><p class="sr-small">{{ s.contact }}</p></sc-if>
+    </sc-if>
+
+    <sc-if value="{{ s.isPrio }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">{{ s.titel }}</div>
+      <p class="sr-lead">{{ s.intro }}</p>
+      <div class="sr-grid3">
+        <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="3"><div class="sr-card"><h3>{{ it.k }}</h3><p>{{ it.t }}</p></div></sc-for>
+      </div>
+      <h2 class="sr-h2">{{ s.vraag }}</h2>
+    </sc-if>
+
+    <sc-if value="{{ s.isAnswer }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">Ons antwoord</div>
+      <h1 class="sr-h1">{{ s.kernidee }}</h1>
+      <p class="sr-lead">{{ s.antwoord }}</p>
+    </sc-if>
+
+    <sc-if value="{{ s.isProduct }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;gap:clamp(20px,3vw,56px);align-items:center;flex-wrap:wrap">
+        <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:clamp(14px,1.8vw,28px);min-width:0">
+          <h2 class="sr-h2">{{ s.titel }}</h2>
+          <p class="sr-lead">{{ s.tekst }}</p>
+        </div>
+        <img src="assets/img/p-card-qe.png" alt="QE5 en QE7" style="flex:0 1 260px;max-width:260px;width:40%;height:auto;display:block">
+      </div>
+      <div class="sr-grid4 sr-keep">
+        <sc-for list="{{ s.cijfers }}" as="c" hint-placeholder-count="4"><div class="sr-card"><div class="sr-num">{{ c.n }}</div><p>{{ c.l }}</p></div></sc-for>
+      </div>
+      <div class="sr-note">{{ s.noot }}</div>
+    </sc-if>
+
+    <sc-if value="{{ s.isHow }}" hint-placeholder-val="{{ false }}">
+      <h2 class="sr-h2">{{ s.titel }}</h2>
+      <p class="sr-lead">{{ s.intro }}</p>
+      <div class="sr-grid3">
+        <sc-for list="{{ s.stappen }}" as="st" hint-placeholder-count="3"><div class="sr-card"><div class="sr-kick">{{ st.n }}</div><h3>{{ st.k }}</h3><p>{{ st.t }}</p></div></sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ s.isStory }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">{{ s.label }}</div>
+      <h2 class="sr-h2">{{ s.kop }}</h2>
+      <p class="sr-lead">{{ s.tekst }}</p>
+      <div class="sr-grid3">
+        <sc-for list="{{ s.bewijs }}" as="b" hint-placeholder-count="3"><div class="sr-card"><div class="sr-num" style="font-size:clamp(26px,2.6vw,46px)">{{ b.n }}</div><p>{{ b.l }}</p></div></sc-for>
+      </div>
+      <div class="sr-note">{{ s.noot }}</div>
+    </sc-if>
+
+    <sc-if value="{{ s.isScop }}" hint-placeholder-val="{{ false }}">
+      <h2 class="sr-h2">{{ s.titel }}</h2>
+      <div style="display:flex;align-items:center;gap:clamp(12px,2vw,32px);flex-wrap:wrap">
+        <div class="sr-card" style="flex:1 1 220px"><div class="sr-num">{{ s.erin }}</div></div>
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 24h32M30 14l10 10-10 10"></path></svg>
+        <div class="sr-card" style="flex:1 1 220px;background:rgba(255,141,90,.16);border-color:rgba(255,141,90,.6)"><div class="sr-num">{{ s.eruit }}</div></div>
+      </div>
+      <p class="sr-lead">{{ s.tekst }}</p>
+      <p class="sr-lead" style="color:var(--qv-on-dark)">{{ s.slot }}</p>
+      <div class="sr-note">{{ s.noot }}</div>
+    </sc-if>
+
+    <sc-if value="{{ s.isCase }}" hint-placeholder-val="{{ false }}">
+      <div class="sr-kick">{{ s.titelLabel }}</div>
+      <h2 class="sr-h2">{{ s.titel }}</h2>
+      <div class="sr-grid2">
+        <div class="sr-card"><div class="sr-small">{{ s.plaats }}</div><div class="sr-num" style="font-size:clamp(26px,2.6vw,46px)">{{ s.omvang }}</div></div>
+        <div class="sr-card"><p style="color:var(--qv-on-dark);font-size:clamp(18px,1.5vw,26px)">{{ s.kern }}</p></div>
+      </div>
+      <div class="sr-note">{{ s.noot }}</div>
+    </sc-if>
+
+    <sc-if value="{{ s.isFaq }}" hint-placeholder-val="{{ false }}">
+      <h2 class="sr-h2">{{ s.titel }}</h2>
+      <div class="sr-grid2">
+        <sc-for list="{{ s.vragen }}" as="q" hint-placeholder-count="4"><div class="sr-card"><h3>{{ q.v }}</h3><p>{{ q.a }}</p></div></sc-for>
+      </div>
+      <div class="sr-note">{{ s.noot }}</div>
+    </sc-if>
+
+    <sc-if value="{{ s.isNext }}" hint-placeholder-val="{{ false }}">
+      <h1 class="sr-h1">{{ s.kop }}</h1>
+      <div class="sr-grid3">
+        <sc-for list="{{ s.stappen }}" as="st" hint-placeholder-count="3"><div class="sr-card"><div class="sr-kick">{{ st.n }}</div><h3>{{ st.t }}</h3></div></sc-for>
+      </div>
+      <a class="sr-cta" href="{{ s.url }}" target="_blank" rel="noopener" data-cta="{{ s.cta }}" data-meet="{{ s.meet }}">{{ s.knop }}</a>
+      <sc-if value="{{ s.hasContact }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center">
+          <span class="sr-small">{{ s.belLabel }}</span>
+          <a class="sr-link" href="{{ s.telHref }}">{{ s.tel }}</a>
+          <a class="sr-link" href="{{ s.mailHref }}">{{ s.mail }}</a>
+        </div>
+      </sc-if>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ hasNav }}" hint-placeholder-val="{{ false }}">
+    <div class="sr-nav">
+      <button class="sr-btn" onClick="{{ prev }}" data-key="prev" disabled="{{ atStart }}" aria-label="Vorige">Vorige</button>
+      <div class="sr-dots" aria-label="{{ progress }}">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="12"><button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="width:12px;height:12px;padding:0;border:none;border-radius:50%;background:{{ d.bg }};cursor:pointer"></button></sc-for>
+      </div>
+      <button class="sr-btn" onClick="{{ next }}" data-key="next" disabled="{{ atEnd }}" aria-label="Volgende">Volgende</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { ready: false, failed: false, doelgroep: null, s: null, step: 0 };
+  DG = ['installateur', 'adviseur', 'ontwikkelaar', 'corporatie', 'bewoner'];
+  LABELS = { installateur: 'Installateur', adviseur: 'Adviseur', ontwikkelaar: 'Ontwikkelaar of bouwer', corporatie: 'Corporatie', bewoner: 'Bewoner' };
+  // Teksten komen uit content/themas.js (QV_RECAP, salesrecap) en content/route.js (QV_RECAP_ROUTE). Geen eigen kopie in deze code.
+  loadScript(src) { return new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+  componentDidMount() {
+    const q = new URLSearchParams(location.search), dg = (q.get('doelgroep') || '').toLowerCase(), s = (q.get('s') || '').toLowerCase();
+    this.from = q.get('from') === 'mobiel' ? 'mobiel' : 'presentatie';
+    this.setState({ doelgroep: this.DG.includes(dg) ? dg : null, s: s || null, step: Math.max(0, (parseInt(q.get('stap'), 10) || 1) - 1) });
+    const v = 'v=' + Date.now().toString(36).slice(0, -3);
+    this.loadScript('content/themas.js?' + v).then(() => this.loadScript('content/route.js?' + v)).then(() => this.setState({ ready: true }, () => this.persist())).catch(() => this.setState({ failed: true }));
+    this.onKey = e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { this.move(1); e.preventDefault(); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { this.move(-1); e.preventDefault(); } };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  // Meting: analytics.js (alleen webkopie) leest deze stand en stuurt /<presentatie|mobiel>/sales/<doelgroep>/<stap>; geen namen, alleen codes.
+  persist() { try { localStorage.setItem('qv-sales', JSON.stringify({ kind: this.from, route: this.state.doelgroep ? 'sales:' + this.state.doelgroep + ':' + (this.state.step + 1) : 'sales:kies' })); } catch (_) {} }
+  screens() {
+    const W = window.QV_RECAP_ROUTE, R = window.QV_RECAP, dg = this.state.doelgroep;
+    if (!W || !R || !dg || !W[dg]) return [];
+    const G = W._gedeeld, D = W[dg], sales = (R.sales || []).find(x => x.code === this.state.s) || null;
+    const nl = (R.cases || []).filter(c => c.land === 'nl' && (c.p || []).includes('qe'));
+    const cs = nl.find(c => (c.d || []).includes(D.code)) || nl[0] || null;
+    const pair = a => ({ n: a[0], l: a[1] });
+    const out = [];
+    out.push({ isOpen: true, doelgroep: this.LABELS[dg], kop: D.kop, wie: G.wie, hasContact: !!sales, contact: sales ? G.contactLabel + ': ' + sales.naam + ', ' + sales.rol : '' });
+    out.push({ isPrio: true, titel: G.prioriteitenTitel, intro: G.prioriteitenIntro, items: D.prioriteiten.map(p => ({ k: p[0], t: p[1] })), vraag: D.vraag });
+    out.push({ isAnswer: true, kernidee: G.kernidee, antwoord: D.antwoord });
+    out.push({ isProduct: true, titel: G.product.titel, tekst: G.product.tekst, cijfers: D.cijfers.map(pair), noot: G.noot });
+    out.push({ isHow: true, titel: G.werking.titel, intro: G.werking.intro, stappen: G.werking.stappen.map((s, i) => ({ n: '0' + (i + 1), k: s[0], t: s[1] })) });
+    ['eenvoudiger', 'soepeler', 'slimmer'].forEach(v => { const x = D.verhalen[v]; out.push({ isStory: true, label: G.verhalenLabels[v], kop: x.kop, tekst: x.tekst, bewijs: x.bewijs.map(pair), noot: G.noot }); });
+    if (D.scop) out.push({ isScop: true, titel: G.scop.titel, erin: G.scop.erin, eruit: G.scop.eruit, tekst: G.scop.tekst, slot: D.scop.slot, noot: G.noot });
+    if (cs) out.push({ isCase: true, titelLabel: G.praktijkTitel, titel: cs.titel, plaats: cs.plaats, omvang: cs.omvang, kern: cs.kern, noot: G.praktijkNoot });
+    out.push({ isFaq: true, titel: G.vragenTitel, vragen: D.vragen.map(q => ({ v: q[0], a: q[1] })), noot: G.noot });
+    const sep = D.volgende.url.includes('?') ? '&' : '?';
+    out.push({ isNext: true, kop: D.volgende.kop, stappen: D.volgende.stappen.map((t, i) => ({ n: '0' + (i + 1), t })), knop: D.volgende.knop,
+      url: D.volgende.url + sep + 'utm_source=beurspresentatie&utm_medium=salesroute&utm_campaign=nieuwe-qe&utm_content=' + dg + (sales ? '-' + sales.meet : ''),
+      cta: 'sales-' + dg, meet: sales ? sales.meet : '', hasContact: !!sales, belLabel: sales ? G.bellenOfMailen + ' ' + sales.voornaam : '',
+      tel: sales ? sales.tel : '', telHref: sales ? sales.telHref : '', mail: sales ? sales.mail : '', mailHref: sales ? 'mailto:' + sales.mail : '' });
+    return out;
+  }
+  move(d) { const n = this.screens().length; if (!n) return; const step = Math.min(n - 1, Math.max(0, this.state.step + d)); if (step !== this.state.step) this.setState({ step }, () => this.persist()); }
+  goTo(i) { this.setState({ step: i }, () => this.persist()); }
+  pick(dg) { this.setState({ doelgroep: dg, step: 0 }, () => { this.persist(); try { const q = new URLSearchParams(location.search); q.set('route', 'sales'); q.set('doelgroep', dg); history.replaceState(null, '', location.pathname + '?' + q.toString()); } catch (_) {} }); }
+  renderVals() {
+    const { ready, failed, doelgroep, step } = this.state, W = window.QV_RECAP_ROUTE;
+    const list = ready ? this.screens() : [], i = Math.min(step, Math.max(0, list.length - 1)), cur = list[i] || {};
+    const isChoose = ready && !list.length;
+    const choices = isChoose && W ? this.DG.filter(d => W[d]).map(d => ({ label: this.LABELS[d], kop: W[d].kop, go: () => this.pick(d) })) : [];
+    return {
+      loading: !ready, loadingText: failed ? 'De inhoud kon niet worden geladen. Probeer het later opnieuw.' : 'Even laden…',
+      isChoose, choices, s: cur, topRight: list.length ? (i + 1) + ' / ' + list.length : '',
+      hasNav: list.length > 1, atStart: i === 0, atEnd: i === list.length - 1, progress: 'Stap ' + (i + 1) + ' van ' + list.length,
+      prev: () => this.move(-1), next: () => this.move(1),
+      dots: list.map((_, j) => ({ go: () => this.goTo(j), label: 'Naar stap ' + (j + 1), bg: j === i ? 'var(--qv-on-dark)' : 'rgba(244,243,240,.28)' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
